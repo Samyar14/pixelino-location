@@ -309,3 +309,71 @@ h1 { margin-bottom: 4px; }
 #qrLink { display: block; text-align: center; font: .82rem/1.6 Arial,sans-serif; overflow-wrap: anywhere; color: var(--muted); }
 #qrStatus { text-align: center; color: var(--accent); font-size: .88rem; }
 @media (max-width: 380px) { #qrCopy, #qrDownload { flex: 1 1 100%; } }
+
+/* نسخهٔ ۱.۱ */
+.map-note, #wazePanel p, #manualShare {
+  font-size: .88rem;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+#wazePanel {
+  margin-top: 12px;
+  padding: 16px;
+  background: #102124;
+  border: 1px solid #397574;
+  border-radius: 15px;
+}
+#wazePanel strong { color: var(--gold); }
+#wazePanel p { margin: 8px 0 12px; }
+.waze-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.waze-actions > *, #sharePage, #hideWaze {
+  color: var(--accent);
+  background: #193438;
+  border: 1px solid #397574;
+  border-radius: 10px;
+  text-align: center;
+  font-size: .92rem;
+  text-decoration: none;
+  padding: 9px 10px;
+  min-height: 46px;
+}
+.waze-actions > * { flex: 1 1 110px; }
+#hideWaze { background: transparent; border: 0; color: var(--muted); margin-top: 6px; }
+#waze[aria-expanded="true"] { border-color: var(--accent); }
+#sharePage {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#sharePage svg { flex-shrink: 0; }
+#shareStatus { text-align: center; color: var(--accent); font-size: .88rem; }
+#shareStatus:empty { margin: 0; }
+#shareUrl {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px;
+  background: #0b1418;
+  color: white;
+  border: 1px solid #54747a;
+  border-radius: 8px;
+}
+.studio-footer {
+  max-width: 640px;
+  margin: 22px auto 0;
+  border-top: 1px solid #2c4449;
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: .83rem;
+}
+.studio-footer strong { color: white; font: bold .94rem Arial,sans-serif; letter-spacing: .06em; }
+.studio-footer strong span { color: var(--accent); }
+.studio-footer > span { color: var(--gold); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }

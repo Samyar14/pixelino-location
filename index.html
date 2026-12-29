@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>مسیریاب پیکسلینو</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1.1">
+  <script defer src="features.js"></script>
   <script src="app.js" defer></script>
   <script defer src="vendor/qrcode.js"></script>
   <script defer src="qr.js"></script>
@@ -71,15 +72,32 @@
           <span class="open-text">باز کردن</span>
         </button>
 
-        <button type="button" id="waze" class="map-button">
+        <button type="button" id="waze" aria-expanded="false" aria-controls="wazePanel" class="map-button">
           <span class="map-icon waze-icon" aria-hidden="true">W<img src="icons/waze.png" alt="" onerror="this.remove()"></span>
           <span class="map-info">
             <strong>ویز</strong>
-            <small><bdi dir="ltr">Waze</bdi> · مسیر تا مقصد</small>
+            <small><bdi dir="ltr">Waze</bdi> · راه‌های دسترسی</small>
           </span>
-          <span class="open-text">باز کردن</span>
+          <span class="open-text">گزینه‌ها</span>
         </button>
       </div>
+      <div id="wazePanel" hidden>
+        <strong>باز کردن مقصد در ویز</strong>
+        <p>ممکن است ویز روی دستگاه یا شبکهٔ شما در دسترس نباشد. اگر برنامه نصب است، می‌توانید آن را مستقیم باز کنید.</p>
+        <div class="waze-actions">
+          <a id="openApp" hidden>اجرای برنامهٔ ویز</a>
+          <a id="openWeb" hidden target="_blank" rel="noopener noreferrer">لینک وب ویز</a>
+        </div>
+        <p>اگر ویز باز نشد، یکی از این گزینه‌ها را انتخاب کنید.</p>
+        <div class="waze-actions">
+          <button type="button" data-map="google">گوگل مپ</button>
+          <button type="button" data-map="neshan">نشان</button>
+          <button type="button" data-map="balad">بلد</button>
+          <button type="button" data-map="copyCoords">کپی مختصات</button>
+        </div>
+        <button type="button" id="hideWaze">بستن گزینه‌ها</button>
+      </div>
+      <p class="map-note">اگر مسیریاب باز نشد، گزینهٔ دیگری را امتحان کنید یا مختصات مقصد را کپی کنید.</p>
     </section>
 
     <section class="qr-card" aria-labelledby="qrTitle">
@@ -93,9 +111,27 @@
         <a id="qrDownload" download="pixelino-location.png">دانلود کد QR</a>
         <button type="button" id="qrCopy">کپی لینک</button>
       </div>
+      <button id="sharePage" type="button">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>
+        </svg>
+        اشتراک‌گذاری صفحهٔ مسیریاب
+      </button>
+      <div id="manualShare" hidden>
+        <label for="shareUrl">لینک صفحه را انتخاب و کپی کنید.</label>
+        <input id="shareUrl" dir="ltr" readonly>
+      </div>
+      <p id="shareStatus" role="status"></p>
       <p id="qrStatus" role="status"></p>
       <a id="qrLink" dir="ltr" target="_blank" rel="noopener noreferrer"></a>
     </section>
   </main>
+  <footer class="studio-footer">
+    <div><strong dir="ltr">PIXELINO <span>STUDIO</span></strong>
+      <div>طراحی و توسعه با پیکسلینو</div>
+    </div>
+    <span>نسخهٔ آزمایشی ۱.۱</span>
+  </footer>
 </body>
 </html>
