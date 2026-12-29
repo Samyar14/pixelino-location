@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مسیریاب پیکسلینو</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="qr.js"></script>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand">
+      <img src="pixelino.webp" width="72" height="72" alt="لوگوی پیکسلینو">
+      <div>
+        <strong dir="ltr">PIXELINO <span>STUDIO</span></strong>
+        <p>از ایده تا تصویر</p>
+      </div>
+    </div>
+    <span class="demo">نسخه آزمایشی</span>
+  </header>
+
+  <main>
+    <h1>به مقصد خود برسید</h1>
+    <p class="intro">برای دیدن مقصد روی نقشه، مسیریاب دلخواهتان را انتخاب کنید.</p>
+
+    <!-- نام مقصد و مختصات را app.js نمایش می‌دهد. -->
+    <section class="destination-card" aria-labelledby="destinationName">
+      <div class="destination-header">
+        <div class="location-icon" aria-hidden="true">⌖</div>
+        <div class="destination-info">
+          <span class="destination-label">موقعیت مقصد</span>
+          <h2 id="destinationName">مقصد</h2>
+          <bdi id="destinationCoords" dir="ltr"></bdi>
+        </div>
+        <button type="button" id="copyCoords">کپی مختصات</button>
+      </div>
+      <p id="copyStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="navigation-card" aria-labelledby="navigationTitle">
+      <h2 id="navigationTitle">انتخاب مسیریاب</h2>
+      <noscript>برای فعال شدن دکمه‌ها، جاوااسکریپت مرورگر را روشن کنید.</noscript>
+      <div class="navigation-list">
+
+        <button type="button" id="google" class="map-button">
+          <span class="map-icon google-icon" aria-hidden="true">G<img src="icons/google.png" alt="" onerror="this.remove()"></span>
+          <span class="map-info">
+            <strong>گوگل مپ</strong>
+            <small><bdi dir="ltr">Google Maps</bdi> · مسیر تا مقصد</small>
+          </span>
+          <span class="open-text">باز کردن</span>
+        </button>
+
+        <button type="button" id="neshan" class="map-button">
+          <span class="map-icon neshan-icon" aria-hidden="true">ن<img src="icons/neshan.png" alt="" onerror="this.remove()"></span>
+          <span class="map-info">
+            <strong>نشان</strong>
+            <small>مشاهده مقصد روی نقشه</small>
+          </span>
+          <span class="open-text">باز کردن</span>
+        </button>
+
+        <button type="button" id="balad" class="map-button">
+          <span class="map-icon balad-icon" aria-hidden="true">ب<img src="icons/balad.png" alt="" onerror="this.remove()"></span>
+          <span class="map-info">
+            <strong>بلد</strong>
+            <small>مشاهده مقصد روی نقشه</small>
+          </span>
+          <span class="open-text">باز کردن</span>
+        </button>
+
+        <button type="button" id="waze" class="map-button">
+          <span class="map-icon waze-icon" aria-hidden="true">W<img src="icons/waze.png" alt="" onerror="this.remove()"></span>
+          <span class="map-info">
+            <strong>ویز</strong>
+            <small><bdi dir="ltr">Waze</bdi> · مسیر تا مقصد</small>
+          </span>
+          <span class="open-text">باز کردن</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="qr-card" aria-labelledby="qrTitle">
+      <div class="qr-heading">
+        <h2 id="qrTitle">کد QR موقعیت</h2>
+        <span id="qrMode"></span>
+      </div>
+      <p id="qrHint"></p>
+      <canvas hidden id="qrCanvas" aria-label="کد QR مقصد" role="img"></canvas>
+      <div id="qrActions" hidden>
+        <a id="qrDownload" download="pixelino-location.png">دانلود کد QR</a>
+        <button type="button" id="qrCopy">کپی لینک</button>
+      </div>
+      <p id="qrStatus" role="status"></p>
+      <a id="qrLink" dir="ltr" target="_blank" rel="noopener noreferrer"></a>
+    </section>
+  </main>
+</body>
+</html>
